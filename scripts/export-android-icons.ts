@@ -15,7 +15,8 @@ type IconVariant = "dev" | "nightly" | "prod";
 
 const ADAPTIVE_CANVAS = 432;
 const SPLASH_CANVAS = 1152;
-const TEXT = { x: 15.53, y: 37, width: 94.5, height: 57 };
+const DEVELOPMENT_WORDMARK_BOUNDS = { x: 14.5, y: 36, width: 99.5, height: 58 };
+const STANDARD_WORDMARK_BOUNDS = { x: 15.53, y: 37, width: 94.5, height: 57 };
 const WORDMARK_FRACTION = 0.48;
 const COMPOSER_CANVAS_PT = 1024;
 const SVG_DENSITY = 300;
@@ -27,10 +28,11 @@ export class AndroidIconRenderError extends Schema.TaggedError<AndroidIconRender
   { layer: Schema.String, cause: Schema.Defect() },
 ) {}
 
-const wordmarkTransform = (size: number) => {
-  const scale = (size * WORDMARK_FRACTION) / TEXT.width;
-  const tx = (size - TEXT.width * scale) / 2 - TEXT.x * scale;
-  const ty = (size - TEXT.height * scale) / 2 - TEXT.y * scale;
+const wordmarkTransform = (variant: IconVariant, size: number, fraction = WORDMARK_FRACTION) => {
+  const bounds = variant === "dev" ? DEVELOPMENT_WORDMARK_BOUNDS : STANDARD_WORDMARK_BOUNDS;
+  const scale = (size * fraction) / bounds.width;
+  const tx = (size - bounds.width * scale) / 2 - bounds.x * scale;
+  const ty = (size - bounds.height * scale) / 2 - bounds.y * scale;
   return `translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${scale.toFixed(4)})`;
 };
 
@@ -85,13 +87,22 @@ const readLayerSource = Effect.fn("androidIcons.readLayerSource")(function* (
 
 const renderForeground = Effect.fn("androidIcons.renderForeground")(function* (
   repositoryRoot: string,
+  variant: IconVariant,
   size: number,
+  fraction = WORDMARK_FRACTION,
 ) {
-  const text = yield* readLayerSource(repositoryRoot, "prod", "text.svg");
+  const text = yield* readLayerSource(
+    repositoryRoot,
+    variant === "dev" ? "dev" : "prod",
+    "text.svg",
+  );
   const paths = text.match(/<path[^>]*\/>/g) ?? [];
   return yield* rasterize(
     "foreground",
-    canvasSvg(size, `<g transform="${wordmarkTransform(size)}">${paths.join("")}</g>`),
+    canvasSvg(
+      size,
+      `<g transform="${wordmarkTransform(variant, size, fraction)}">${paths.join("")}</g>`,
+    ),
     size,
   );
 });
@@ -105,7 +116,7 @@ const renderDevelopmentBackground = Effect.fn("androidIcons.renderDevelopmentBac
     const background = yield* rasterize("dev-background", fullBleed(paper), size);
     const overlay = yield* rasterize(
       "dev-annotations",
-      canvasSvg(size, `${defs}<g transform="${wordmarkTransform(size)}">${body}</g>`),
+      canvasSvg(size, `${defs}<g transform="${wordmarkTransform("dev", size)}">${body}</g>`),
       size,
     );
     return yield* composite("dev-background", background, [{ input: overlay }]);
@@ -179,7 +190,7 @@ const renderSplashIcon = Effect.fn("androidIcons.renderSplashIcon")(function* (
   variant: IconVariant,
 ) {
   const background = yield* renderBackground(repositoryRoot, variant, SPLASH_CANVAS);
-  const foreground = yield* renderForeground(repositoryRoot, SPLASH_CANVAS);
+  const foreground = yield* renderForeground(repositoryRoot, variant, SPLASH_CANVAS);
   return yield* composite(`${variant}-splash`, background, [{ input: foreground }]);
 });
 
@@ -188,7 +199,22 @@ const exportAndroidIcons = Effect.gen(function* () {
   const path = yield* Path.Path;
   const repositoryRoot = path.resolve(import.meta.dirname, "..");
   const outputs = [
-    ["android-icon-foreground.png", yield* renderForeground(repositoryRoot, ADAPTIVE_CANVAS)],
+    [
+      "android-icon-foreground.png",
+      yield* renderForeground(repositoryRoot, "prod", ADAPTIVE_CANVAS),
+    ],
+    [
+      "android-icon-foreground-dev.png",
+      yield* renderForeground(repositoryRoot, "dev", ADAPTIVE_CANVAS),
+    ],
+    [
+      "android-icon-mark-dev.png",
+      yield* renderForeground(repositoryRoot, "dev", ADAPTIVE_CANVAS, 0.645),
+    ],
+    [
+      "android-notification-icon-dev.png",
+      yield* renderForeground(repositoryRoot, "dev", 96, 2 / 3),
+    ],
     [
       "android-icon-background-dev.png",
       yield* renderDevelopmentBackground(repositoryRoot, ADAPTIVE_CANVAS),
