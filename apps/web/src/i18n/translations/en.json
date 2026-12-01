@@ -5,6 +5,7 @@
   "4bcfa3b976a421cf": "Side chat",
   "23be753133ae6950": "Thread",
   "0001ae5846061bb6": "Thread on {machine}",
+  "c19536524f2e4e29": "I'm Super Green. How can I help you?",
   "eef7f4dacbc3c3f2": "Machine",
   "422ced5cda40580e": "Fetch base branch",
   "47e6147265a28164": "Check out files",
@@ -1356,6 +1357,7 @@
   "aeac6844ac2cde59": "Plain text",
   "d1d2b3130458bf2e": "Assembly",
   "06ca993fa4236249": "Ask anything. @ files, $ skills, / commands",
+  "7cfd20b8c66d17cd": "Super Green is ready when you are",
   "279a7589a1c78b0d": "Context menu",
   "54f1a9e3c9e146cd": "Editor",
   "c3b46a31a4d3999b": "Open in editor",
@@ -3646,6 +3648,15 @@
   "a0e0e2640219f1b0": "Choose a project",
   "074db680e148e829": "Add a project",
   "1bbfd30a652f7e0f": "or start without a project",
+  "58a09ef6a22c1e6e": [
+    "What should we build in ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    "?"
+  ],
   "b8e0e89c83a639fa": [
     {
       "i": 1,
@@ -12164,7 +12175,7 @@
   "9c73aa0c2e2b4e7d": "Choose shortcut",
   "300a948f90c4d75c": "Go back",
   "2a50e229df85d553": "Go forward",
-  "8aa6404c8018ea67": "T3 Code home",
+  "e0f90a35fb13a024": "{brand} home",
   "8e9626aa27cb188a": "Issues",
   "9d2fc1003e82feb1": "Usage",
   "20283eb1dd6119f9": "{count, plural, one {{count} attachment} other {{count} attachments}}",

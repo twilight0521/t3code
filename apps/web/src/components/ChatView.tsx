@@ -229,6 +229,7 @@ import { isEditableFocused } from "../lib/editableFocus";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import { shortcutLabelForCommand } from "../keybindings";
 import { cn } from "~/lib/utils";
+import { SHOW_GREEN_CODE_BRANDING } from "~/branding";
 import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/workspaceTitlebar";
 import { toastManager } from "./ui/toast";
 import { projectScriptIdFromCommand } from "~/projectScripts";
@@ -3832,7 +3833,12 @@ export default function ChatView(props: ChatViewProps) {
               data-chat-composer-overlay="true"
               className={
                 isDraftHeroState
-                  ? "pointer-events-none absolute inset-0 z-20 flex flex-col before:basis-[max(0px,calc(50%-5rem))] *:shrink-0 [@media(max-height:34rem)]:before:basis-[max(0px,calc(100%-12rem))]"
+                  ? cn(
+                      "pointer-events-none absolute inset-0 z-20 flex flex-col *:shrink-0 [@media(max-height:34rem)]:before:basis-[max(0px,calc(100%-12rem))]",
+                      SHOW_GREEN_CODE_BRANDING
+                        ? "before:basis-[max(0px,calc(50%-1rem))]"
+                        : "before:basis-[max(0px,calc(50%-5rem))]",
+                    )
                   : "pointer-events-none absolute inset-x-0 bottom-0 z-20 pt-1.5 sm:pt-2"
               }
             >
@@ -3929,6 +3935,13 @@ export default function ChatView(props: ChatViewProps) {
                                 }
                                 projectSelectionRequired={
                                   isLocalDraftThread && activeProject === null
+                                }
+                                showFollowUpPlaceholder={
+                                  SHOW_GREEN_CODE_BRANDING &&
+                                  isServerThread &&
+                                  activeLatestRun?.status === "completed" &&
+                                  latestRunSettled &&
+                                  !isWorking
                                 }
                                 phase={phase}
                                 canSteer={canSteer}

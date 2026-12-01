@@ -26,6 +26,8 @@ export const APP_STAGE_LABEL =
     hostedAppChannel: HOSTED_APP_CHANNEL,
     development: import.meta.env.DEV,
   });
+export const SHOW_GREEN_CODE_BRANDING =
+  APP_STAGE_LABEL === "Dev" || import.meta.env.VITE_RELEASE_CHANNEL === "dev";
 export const APP_DISPLAY_NAME =
   injectedDesktopAppBranding?.displayName ??
   formatAppDisplayName({ baseName: APP_BASE_NAME, stageLabel: APP_STAGE_LABEL });

@@ -5,6 +5,7 @@
   "4bcfa3b976a421cf": "Chat lateral",
   "23be753133ae6950": "Hilo",
   "0001ae5846061bb6": "Hilo en {machine}",
+  "c19536524f2e4e29": "Soy Super Green. ¿En qué puedo ayudarte?",
   "eef7f4dacbc3c3f2": "Máquina",
   "422ced5cda40580e": "Obtener la rama base",
   "47e6147265a28164": "Hacer checkout de archivos",
@@ -1356,6 +1357,7 @@
   "aeac6844ac2cde59": "Texto sin formato",
   "d1d2b3130458bf2e": "Assembly",
   "06ca993fa4236249": "Pregunta lo que quieras. @ archivos, $ skills, / comandos",
+  "7cfd20b8c66d17cd": "Super Green está listo cuando tú quieras",
   "279a7589a1c78b0d": "Menú contextual",
   "54f1a9e3c9e146cd": "Editor",
   "c3b46a31a4d3999b": "Abrir en el editor",
@@ -3646,6 +3648,15 @@
   "a0e0e2640219f1b0": "Elige un proyecto",
   "074db680e148e829": "Añade un proyecto",
   "1bbfd30a652f7e0f": "o empieza sin proyecto",
+  "58a09ef6a22c1e6e": [
+    "¿Qué construimos en ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    "?"
+  ],
   "b8e0e89c83a639fa": [
     {
       "i": 1,
@@ -12150,7 +12161,7 @@
   "9c73aa0c2e2b4e7d": "Elegir atajo",
   "300a948f90c4d75c": "Atrás",
   "2a50e229df85d553": "Adelante",
-  "8aa6404c8018ea67": "Inicio de T3 Code",
+  "e0f90a35fb13a024": "Inicio de {brand}",
   "8e9626aa27cb188a": "Issues",
   "9d2fc1003e82feb1": "Uso",
   "20283eb1dd6119f9": "{count, plural, one {{count} adjunto} other {{count} adjuntos}}",

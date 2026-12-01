@@ -9,6 +9,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { useRef, useState } from "react";
 
 import { openCommandPalette } from "~/commandPaletteBus";
+import { SHOW_GREEN_CODE_BRANDING } from "~/branding";
 import { shortcutLabelForCommand } from "~/keybindings";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
@@ -29,6 +30,7 @@ import { useProjects } from "~/state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
+import { GreenCodeLogo } from "../GreenCodeLogo";
 import { isProjectPinShortcut, ProjectPinButton } from "../ProjectPinButton";
 import { useSortedProjectGroups } from "../CommandPaletteLookups";
 import {
@@ -354,29 +356,56 @@ export function DraftHeroHeadline({
     );
   }
 
+  const hasProject = hasResolvedProject && !isScratchDraft;
+  const projectContext = isScratchDraft ? projectSelector : orStartWithoutProject;
+  const noProjectHeading = isScratchDraft ? (
+    <T>What should we work on?</T>
+  ) : canChooseProject ? (
+    <T>
+      <Var>{projectSelector}</Var> to start
+    </T>
+  ) : (
+    <T>Add a project to start</T>
+  );
+
+  if (SHOW_GREEN_CODE_BRANDING) {
+    return (
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center pb-1 text-center">
+        <GreenCodeLogo className="mb-4 h-auto w-41 [@media(max-height:44rem)]:mb-2 [@media(max-height:44rem)]:w-24 [@media(max-height:28rem)]:hidden" />
+        <h1 className="font-semibold text-2xl text-foreground tracking-tight sm:text-3xl">
+          <T>I'm Super Green. How can I help you?</T>
+        </h1>
+        <div className="mt-2 flex w-full flex-wrap items-baseline justify-center gap-x-1 text-muted-foreground text-sm">
+          {hasProject ? (
+            <T>
+              What should we build in <Var>{projectSelector}</Var>?
+            </T>
+          ) : (
+            noProjectHeading
+          )}
+        </div>
+        {scratchWorkspaceRoot !== null && projectContext ? (
+          <div className="mt-1 flex min-h-6 w-full items-center justify-center text-sm">
+            {projectContext}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
-      {hasResolvedProject && !isScratchDraft ? (
+      {hasProject ? (
         <DraftHeroProjectHeading projectName={activeProjectTitle ?? gt("Choose a project")}>
           {projectSelector}
         </DraftHeroProjectHeading>
       ) : (
         <h1 className="w-full text-center font-normal text-2xl text-foreground tracking-tight sm:text-3xl">
-          {isScratchDraft ? (
-            <T>What should we work on?</T>
-          ) : canChooseProject ? (
-            <T>
-              <Var>{projectSelector}</Var> to start
-            </T>
-          ) : (
-            <T>Add a project to start</T>
-          )}
+          {noProjectHeading}
         </h1>
       )}
       {scratchWorkspaceRoot === null ? null : (
-        <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">
-          {isScratchDraft ? projectSelector : orStartWithoutProject}
-        </p>
+        <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">{projectContext}</p>
       )}
     </div>
   );

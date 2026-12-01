@@ -5,6 +5,7 @@
   "4bcfa3b976a421cf": "Discussion annexe",
   "23be753133ae6950": "Fil",
   "0001ae5846061bb6": "Fil sur {machine}",
+  "c19536524f2e4e29": "Je suis Super Green. Comment puis-je t’aider ?",
   "eef7f4dacbc3c3f2": "Machine",
   "422ced5cda40580e": "Récupérer la branche de base",
   "47e6147265a28164": "Extraire les fichiers",
@@ -1356,6 +1357,7 @@
   "aeac6844ac2cde59": "Texte brut",
   "d1d2b3130458bf2e": "Assembleur",
   "06ca993fa4236249": "Demandez ce que vous voulez. @ fichiers, $ skills, / commandes",
+  "7cfd20b8c66d17cd": "Super Green est prêt quand vous l’êtes",
   "279a7589a1c78b0d": "Menu contextuel",
   "54f1a9e3c9e146cd": "Éditeur",
   "c3b46a31a4d3999b": "Ouvrir dans l’éditeur",
@@ -3646,6 +3648,15 @@
   "a0e0e2640219f1b0": "Choisir un projet",
   "074db680e148e829": "Ajouter un projet",
   "1bbfd30a652f7e0f": "ou commencer sans projet",
+  "58a09ef6a22c1e6e": [
+    "Que devons-nous construire dans ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " ?"
+  ],
   "b8e0e89c83a639fa": [
     {
       "i": 1,
@@ -12155,7 +12166,7 @@
   "9c73aa0c2e2b4e7d": "Choisir un raccourci",
   "300a948f90c4d75c": "Revenir en arrière",
   "2a50e229df85d553": "Avancer",
-  "8aa6404c8018ea67": "Accueil T3 Code",
+  "e0f90a35fb13a024": "Accueil {brand}",
   "8e9626aa27cb188a": "Tickets",
   "9d2fc1003e82feb1": "Utilisation",
   "20283eb1dd6119f9": "{count, plural, one {{count} pièce jointe} other {{count} pièces jointes}}",

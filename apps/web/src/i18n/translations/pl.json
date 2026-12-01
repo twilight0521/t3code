@@ -5,6 +5,7 @@
   "4bcfa3b976a421cf": "Czat boczny",
   "23be753133ae6950": "Wątek",
   "0001ae5846061bb6": "Wątek na {machine}",
+  "c19536524f2e4e29": "Jestem Super Green. W czym mogę pomóc?",
   "eef7f4dacbc3c3f2": "Komputer",
   "422ced5cda40580e": "Pobieranie gałęzi bazowej",
   "47e6147265a28164": "Checkout plików",
@@ -1356,6 +1357,7 @@
   "aeac6844ac2cde59": "Zwykły tekst",
   "d1d2b3130458bf2e": "Asembler",
   "06ca993fa4236249": "Zapytaj o cokolwiek. @ pliki, $ umiejętności, / polecenia",
+  "7cfd20b8c66d17cd": "Super Green jest zawsze w gotowości",
   "279a7589a1c78b0d": "Menu kontekstowe",
   "54f1a9e3c9e146cd": "Edytor",
   "c3b46a31a4d3999b": "Otwórz w edytorze",
@@ -3645,6 +3647,15 @@
   "a0e0e2640219f1b0": "Wybierz projekt",
   "074db680e148e829": "Dodaj projekt",
   "1bbfd30a652f7e0f": "albo zacznij bez projektu",
+  "58a09ef6a22c1e6e": [
+    "Co mamy zbudować w ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    "?"
+  ],
   "b8e0e89c83a639fa": [
     {
       "i": 1,
@@ -12127,7 +12138,7 @@
   "9c73aa0c2e2b4e7d": "Wybierz skrót",
   "300a948f90c4d75c": "Wstecz",
   "2a50e229df85d553": "Do przodu",
-  "8aa6404c8018ea67": "Strona główna T3 Code",
+  "e0f90a35fb13a024": "Strona główna {brand}",
   "8e9626aa27cb188a": "Zgłoszenia",
   "9d2fc1003e82feb1": "Użycie",
   "20283eb1dd6119f9": "{count, plural, one {{count} załącznik} few {{count} załączniki} many {{count} załączników} other {{count} załączników}}",

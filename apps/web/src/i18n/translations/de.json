@@ -5,6 +5,7 @@
   "4bcfa3b976a421cf": "Nebenchat",
   "23be753133ae6950": "Thread",
   "0001ae5846061bb6": "Thread auf {machine}",
+  "c19536524f2e4e29": "Ich bin Super Green. Wie kann ich dir helfen?",
   "eef7f4dacbc3c3f2": "Rechner",
   "422ced5cda40580e": "Basis-Branch fetchen",
   "47e6147265a28164": "Dateien auschecken",
@@ -1356,6 +1357,7 @@
   "aeac6844ac2cde59": "Nur Text",
   "d1d2b3130458bf2e": "Assembly",
   "06ca993fa4236249": "Frag einfach. @ Dateien, $ Skills, / Befehle",
+  "7cfd20b8c66d17cd": "Super Green steht bereit",
   "279a7589a1c78b0d": "Kontextmenü",
   "54f1a9e3c9e146cd": "Editor",
   "c3b46a31a4d3999b": "Im Editor öffnen",
@@ -3647,6 +3649,15 @@
   "a0e0e2640219f1b0": "Projekt wählen",
   "074db680e148e829": "Projekt hinzufügen",
   "1bbfd30a652f7e0f": "oder ohne Projekt starten",
+  "58a09ef6a22c1e6e": [
+    "Was sollen wir in ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " bauen?"
+  ],
   "b8e0e89c83a639fa": [
     {
       "i": 1,
@@ -12157,7 +12168,7 @@
   "9c73aa0c2e2b4e7d": "Tastenkürzel wählen",
   "300a948f90c4d75c": "Zurück",
   "2a50e229df85d553": "Vorwärts",
-  "8aa6404c8018ea67": "T3-Code-Startseite",
+  "e0f90a35fb13a024": "{brand}-Startseite",
   "8e9626aa27cb188a": "Issues",
   "9d2fc1003e82feb1": "Nutzung",
   "20283eb1dd6119f9": "{count, plural, one {{count} Anhang} other {{count} Anhänge}}",
